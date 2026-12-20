@@ -2,11 +2,11 @@
 // 手指按下出現圓圈、滑動時跟著走、放開後淡出；不擋點擊、不影響原本的操作
 
 /* ===== 數值設定 ===== */
-const SIZE = 56;          // 圓圈直徑（px）
+const SIZE = 36;         // 圓圈直徑（px）
 const FADE_MS = 400;      // 放開後淡出多久
-const RING = 'rgba(255, 255, 255, 0.95)';   // 外框顏色
-const FILL = 'rgba(255, 255, 255, 0.28)';   // 內部顏色
-const SHADOW = 'rgba(0, 0, 0, 0.35)';       // 外圍陰影（淺色畫面上也看得到）
+const RING = 'rgba(255, 255, 255, 0.5)';   // 外框顏色
+const FILL = 'rgba(255, 255, 255, 0.18)';   // 內部顏色
+const SHADOW = 'rgba(0, 0, 0, 0.18)';       // 外圍陰影（淺色畫面上也看得到）
 
 if (new URLSearchParams(location.search).has('touch')) {
   const style = document.createElement('style');
@@ -18,25 +18,25 @@ if (new URLSearchParams(location.search).has('touch')) {
       width: ${SIZE}px;
       height: ${SIZE}px;
       margin: ${-SIZE / 2}px 0 0 ${-SIZE / 2}px;
-      border: 3px solid ${RING};
+      box-sizing: border-box;
+      border: 1.5px solid ${RING};
       border-radius: 50%;
       background: ${FILL};
-      box-shadow: 0 0 0 2px ${SHADOW}, 0 2px 8px ${SHADOW};
+      box-shadow: 0 1px 6px ${SHADOW};
       pointer-events: none;
       z-index: 2147483647;
-      animation: touch-dot-in 120ms ease-out;
     }
     .touch-dot.out {
-      transition: opacity ${FADE_MS}ms ease-out, transform ${FADE_MS}ms ease-out;
+      transition: opacity ${FADE_MS}ms ease-out;
       opacity: 0;
     }
-    @keyframes touch-dot-in { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
   `;
   document.head.append(style);
 
   const dots = new Map(); // 每根手指一個圓圈（key → 元素）
-  const place = (dot, x, y, extra = '') => {
-    dot.style.transform = `translate(${x}px, ${y}px)${extra}`;
+  const place = (dot, x, y) => {
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
   };
   const down = (key, x, y) => {
     const dot = document.createElement('div');
@@ -52,7 +52,7 @@ if (new URLSearchParams(location.search).has('touch')) {
     dots.delete(key);
     requestAnimationFrame(() => {
       dot.classList.add('out');
-      place(dot, x, y, ' scale(1.5)'); // 放開時往外擴散並淡出
+      place(dot, x, y); // 放開時只淡出
     });
     setTimeout(() => dot.remove(), FADE_MS + 50);
   };
