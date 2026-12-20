@@ -117,7 +117,7 @@
      - S8 佔用 S5／S6／S7 那一筆瀏覽紀錄（state.screen='end'），送出後才退回地圖；breath.js 的 closeBreath 不再自己退
      - tag 存的時候不含 #，顯示時加（content.js 的 tagLabel）
 - 待做（F11 分享圖卡，12/19）：圖卡上的樹形要疊貓咪圖，闊葉（粗）疊 assets/trees/tree-broadleaf-thick-cat.png、闊葉（細）疊 tree-broadleaf-thin-cat.png（1080×1440，和樹形同座標，直接疊）；棕櫚疊 tree-palm-cat.png（不分粗細）；針葉疊 tree-conifer-cat.png（粗細共用，沒有 thin／thick）；榕樹類疊 tree-banyan-cat.png（粗細共用）。S5 資訊畫面不疊，詳見 SPEC 樹形一節
-- 榕樹類樹形（12/21）：tree-banyan-thin／thick 與 tree-banyan-cat 皆複製自闊葉（細）及其貓咪圖（png 與 webp 都放了）；js/tree-shape.js 的 catImageFor 加入 banyan；未 commit
+- 榕樹類樹形（12/21）：tree-banyan-thin／thick 與 tree-banyan-cat 皆複製自闊葉（細）及其貓咪圖（png 與 webp 都放了）；js/tree-shape.js 的 catImageFor 加入 banyan；已 commit（4682050）；粗細皆用細圖，已確認維持
 - 網站名稱（12/19）：index.html 的 title 由「臺大抱樹地圖」改為專案名稱「Free Hug, Tree Hug」
 - 網站圖標（12/19）：使用者提供貓耳樹圖，裁成只留貓頭的圓形（apple-touch-icon 為方形），已放 assets/favicon/（favicon.ico、favicon-32.png、icon-192.png、apple-touch-icon.png 180、icon-512.png）並在 index.html 加 link；push 後 GitHub Pages 才會更新，瀏覽器可能需強制重新整理才看到新圖標
 - 提醒：F1–F10 完成後、跑測試情境之前，提醒使用者做「統一美編」（見 12/19–12/21 待辦；含地圖底圖顏色用 ?layout 在 iPhone 上調）
