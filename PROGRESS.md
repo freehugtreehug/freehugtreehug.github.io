@@ -116,7 +116,8 @@
      - 開啟網頁進地圖時（main.js）補送佇列；送出逾時但伺服器其實已寫入時，補送可能重複算一次（SPEC 不做防灌票，先接受）
      - S8 佔用 S5／S6／S7 那一筆瀏覽紀錄（state.screen='end'），送出後才退回地圖；breath.js 的 closeBreath 不再自己退
      - tag 存的時候不含 #，顯示時加（content.js 的 tagLabel）
-- 待做（F11 分享圖卡，12/19）：圖卡上的樹形要疊貓咪圖，闊葉（粗）疊 assets/trees/tree-broadleaf-thick-cat.png、闊葉（細）疊 tree-broadleaf-thin-cat.png（1080×1440，和樹形同座標，直接疊）；棕櫚疊 tree-palm-cat.png（不分粗細）；針葉疊 tree-conifer-cat.png（粗細共用，沒有 thin／thick）；榕樹類尚無貓咪圖，不疊。S5 資訊畫面不疊，詳見 SPEC 樹形一節
+- 待做（F11 分享圖卡，12/19）：圖卡上的樹形要疊貓咪圖，闊葉（粗）疊 assets/trees/tree-broadleaf-thick-cat.png、闊葉（細）疊 tree-broadleaf-thin-cat.png（1080×1440，和樹形同座標，直接疊）；棕櫚疊 tree-palm-cat.png（不分粗細）；針葉疊 tree-conifer-cat.png（粗細共用，沒有 thin／thick）；榕樹類疊 tree-banyan-cat.png（粗細共用）。S5 資訊畫面不疊，詳見 SPEC 樹形一節
+- 榕樹類樹形（12/21）：tree-banyan-thin／thick 與 tree-banyan-cat 皆複製自闊葉（細）及其貓咪圖（png 與 webp 都放了）；js/tree-shape.js 的 catImageFor 加入 banyan；未 commit
 - 網站名稱（12/19）：index.html 的 title 由「臺大抱樹地圖」改為專案名稱「Free Hug, Tree Hug」
 - 網站圖標（12/19）：使用者提供貓耳樹圖，裁成只留貓頭的圓形（apple-touch-icon 為方形），已放 assets/favicon/（favicon.ico、favicon-32.png、icon-192.png、apple-touch-icon.png 180、icon-512.png）並在 index.html 加 link；push 後 GitHub Pages 才會更新，瀏覽器可能需強制重新整理才看到新圖標
 - 提醒：F1–F10 完成後、跑測試情境之前，提醒使用者做「統一美編」（見 12/19–12/21 待辦；含地圖底圖顏色用 ?layout 在 iPhone 上調）
@@ -283,6 +284,7 @@
 - [ ] 部署到 GitHub Pages、產生 QR Code
   - 12/16 Pages 已啟用（main、root）：https://freehugtreehug.github.io/ ；使用者手機確認順利；QR Code 尚未產生
 - [ ] 錄 Demo 影片（3 分鐘內）、上傳 YouTube
+  - 12/20 小開場（規格 private/opening/小開場製作規格.md）：照片已去背調米色（paper-flat／mid／ball／crumpled.png）、字型子集在 private/opening/fonts/；編輯頁 private/opening/editor.html 完成（Live Server 從專案根目錄開）。下一步：使用者調好位置與時間 →「複製設定」貼給 Claude → 輸出 1080×1920、30fps MP4（不含聲音，揉紙音效在 CapCut 加）
 - [ ] 製作 PDF 簡報（附 prompt 與生成結果截圖）
 
 ### 手繪素材（同時進行）

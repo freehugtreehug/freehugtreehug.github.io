@@ -154,7 +154,7 @@ S9 抱樹日記：從選單進入
 - 聲音：程式產生，不用音檔（12/19 決定）：輕柔風聲（粉紅雜訊＋帶通濾波，音量與頻率慢慢起伏）＋偶爾一兩聲鳥叫（短短的上滑正弦波，每 9–24 秒一次、一次 2–4 聲），音量小；數值在 js/forest.js 最上面的 FOREST
 - 完成標準：預設開，第一次點畫面後聽得到；選單可關可開；進調息淡出、離開淡入；iPhone 靜音模式的行為待實測
 
-### 避雷樹種確定名單（2026-12-15 使用者已核對；範圍為三區實際出現的樹種）
+### 避雷樹種確定名單（使用者已核對；範圍為三區實際出現的樹種）
 判斷方式：AI 查證來源後提出建議，使用者逐項決定。「依據較弱」表示只有同科、同屬或外觀特徵的推論，沒有直接資料。
 
 **高級｜有毒或刺激性乳汁（灰色，不能擁抱）**
@@ -276,8 +276,8 @@ Demo 區域合格標準：
   - 樹共 880 棵：畫在 Leaflet 的 canvas 上，不為每棵建網頁元素；每種圖每個尺寸依 devicePixelRatio 縮一次後重複使用
 - 網站圖標：assets/favicon/（貓耳樹，只留貓頭並裁成圓形（外面透明、圓內米色底 #E0DAD3；apple-touch-icon 為方形滿版，由 iOS 自己裁角）；favicon.ico、favicon-32.png、icon-192.png、apple-touch-icon.png 180×180、icon-512.png），index.html 的 head 引用
 - 樹形 7 張（資訊畫面 S5 用，1080×1440，樹幹置中、固定高度）：闊葉（細／粗）、榕樹類（細／粗）、針葉（細／粗）、棕櫚類（1 張，不分粗細）
-  - 已完成（12/19）：闊葉（細）tree-broadleaf-thin.png、闊葉（粗）tree-broadleaf-thick.png 已換成手繪（樹幹中心在圖寬中央、樹幹底部在圖高約 93%）；棕櫚類 tree-palm.png 也已換成手繪（12/19；整棵樹與貓咪圖一起往左上移過，樹幹底部約在圖高 89%、圖寬 43%，不像其他樹形置中）；針葉（細／粗）tree-conifer-thin.png、tree-conifer-thick.png 也已手繪（12/19）；其餘 2 張（榕樹類細／粗）仍是 Claude Code 做的佔位圖；使用者以佔位圖為底手繪修改，用同檔名覆蓋，程式不用改
-  - 分享頁面疊加圖（12/19）：assets/trees/tree-broadleaf-thick-cat.png（配粗）、tree-broadleaf-thin-cat.png（配細）；1080×1440 透明背景，和同檔名樹形同座標，直接疊在對應樹形上（貓咪坐在樹枝上）；針葉的疊加圖是 tree-conifer-cat.png（貓咪坐在樹尖，粗細共用一張，檔名沒有 thin／thick）；棕櫚類的疊加圖是 tree-palm-cat.png（貓咪抱著椰子在樹幹旁，不分粗細，同樣直接疊在 tree-palm.png 上）；目前闊葉（粗／細）、棕櫚、針葉有，榕樹類尚無
+  - 已完成（12/19）：闊葉（細）tree-broadleaf-thin.png、闊葉（粗）tree-broadleaf-thick.png 已換成手繪（樹幹中心在圖寬中央、樹幹底部在圖高約 93%）；棕櫚類 tree-palm.png 也已換成手繪（12/19；整棵樹與貓咪圖一起往左上移過，樹幹底部約在圖高 89%、圖寬 43%，不像其他樹形置中）；針葉（細／粗）tree-conifer-thin.png、tree-conifer-thick.png 也已手繪（12/19）；榕樹類（細／粗）不另畫，tree-banyan-thin、tree-banyan-thick 都直接用闊葉（細）的圖（12/21 決定，三張內容相同）；使用者以佔位圖為底手繪修改，用同檔名覆蓋，程式不用改
+  - 分享頁面疊加圖（12/19）：assets/trees/tree-broadleaf-thick-cat.png（配粗）、tree-broadleaf-thin-cat.png（配細）；1080×1440 透明背景，和同檔名樹形同座標，直接疊在對應樹形上（貓咪坐在樹枝上）；榕樹類的疊加圖是 tree-banyan-cat.png（內容同 tree-broadleaf-thin-cat.png，粗細共用）；針葉的疊加圖是 tree-conifer-cat.png（貓咪坐在樹尖，粗細共用一張，檔名沒有 thin／thick）；棕櫚類的疊加圖是 tree-palm-cat.png（貓咪抱著椰子在樹幹旁，不分粗細，同樣直接疊在 tree-palm.png 上）；四種樹形都有疊加圖
 - 擁抱動畫 1 組，所有樹型共用（和擁抱畫面的樹疊合）
   - 已收到：assets/character/hug-01.png～hug-08.png（透明背景，目前 512×942），hug-01～05 每秒 6 格連續播一次，之後 hug-06～08 以每秒 4 格循環播放到擁抱互動結束
 - 擁抱畫面的樹：assets/trees/tree-hug-01.png、tree-hug-02.png（1080×1987），2 格輪播抖動，每秒 2 格（每格 500 ms，和小人的速度分開計時）；圖層由下到上為樹、小人；小人圖等比放大到同一畫布（1080 寬）即可對齊在葉子上；擁抱畫面中樹與小人整組在上下色塊之間等比縮放、完整顯示
