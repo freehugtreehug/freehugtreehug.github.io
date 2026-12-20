@@ -285,6 +285,8 @@
   - 12/16 Pages 已啟用（main、root）：https://freehugtreehug.github.io/ ；使用者手機確認順利；QR Code 尚未產生
 - [ ] 錄 Demo 影片（3 分鐘內）、上傳 YouTube
   - 12/20 小開場（規格 private/opening/小開場製作規格.md）：照片已去背調米色（paper-flat／mid／ball／crumpled.png）、字型子集在 private/opening/fonts/；編輯頁 private/opening/editor.html 完成（Live Server 從專案根目錄開）。下一步：使用者調好位置與時間 →「複製設定」貼給 Claude → 輸出 1080×1920、30fps MP4（不含聲音，揉紙音效在 CapCut 加）
+  - 12/20 小開場 MP4 已輸出：private/opening/opening.mp4（設定存在 opening-config.json，要改就在 editor.html「貼上設定」）
+  - 12/21 錄影用點擊圓圈：網址加 ?touch（例 https://freehugtreehug.github.io/?touch）才顯示，程式在 js/touch-dots.js，index.html 在 main.js 前載入
 - [ ] 製作 PDF 簡報（附 prompt 與生成結果截圖）
 
 ### 手繪素材（同時進行）
