@@ -1755,6 +1755,8 @@ html[data-daytile="filter"] .basemap-tint {
   align-items: center;
   justify-content: center;
 }
+/* #btn-hug 的 display 會蓋過 .btn-hug[hidden]，不能抱的樹要確實隱藏 */
+#btn-hug[hidden] { display: none; }
 /* 圖示放文字後面：換一棵 →、skip → */
 .guide-skip { display: inline-flex; flex-direction: row-reverse; align-items: center; }
 .guide-skip::before { margin: 0 0 0 0.3em; }
