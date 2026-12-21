@@ -2,7 +2,7 @@
 import { PUCK_TEXT } from './content.js';
 
 /* ===== 數值設定 ===== */
-const TAPS = 5;          // 連點幾下
+const TAPS = 2;          // 連點幾下
 const WITHIN_MS = 2000;  // 在多久內
 const SHOW_MS = 4000;    // 畫面停留多久（同 style.css 的 --puck-ms）
 const SPARK_COUNT = 26;  // 光點數量
