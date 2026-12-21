@@ -24,6 +24,7 @@
 - UI 邊框：[Kenney Fantasy UI Borders](https://www.kenney.nl/)（CC0）
 - 圖示：CoMiGo 圖示包（CC0）
 - 字型：馬路口圓體（SIL OFL 1.1），已子集化
+- 英文字型：[Gochi Hand](https://fonts.google.com/specimen/Gochi+Hand)（Google Fonts，SIL OFL 1.1）
 - 插圖為原創
 
 ## 專案文件
